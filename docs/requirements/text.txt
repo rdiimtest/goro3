@@ -1,0 +1,34 @@
+- with security baseline
+-dotNetCore technology stack
+-public repository
+Solution will expose Web API endpoint:
+POST /new
+expected JSON body:
+{
+  RequestData: {
+  "requestor": {
+    "email": "Thatikonda.external@infineon.com",
+    "account": "infineon\\thatikonda"
+  },
+  "item": {
+    "name": "ArchivedRecords_20251110_114127.xlsx",
+    "id": "1",
+    "siteUrl": "https://mucsaidsp2212.infineon.com/sites/testCollection",
+    "listName": "aaaaa",
+    "itemURL": "https://mucsaidsp2212.infineon.com/sites/testCollection/sites/testCollection/aaaaa/ArchivedRecords_20251110_114127.xlsx",
+    "workflowName": "Test"
+  },
+  "assignedTo": "[{"account":"infineon\\thatikonda","email":"Thatikonda.external@infineon.com"}]",
+  "requestInfo": "Please complete in time",
+  "durationByTasks": 15,
+  "informees": "[{\"account\":\"infineon\\bommarab\",\"email\":\"Bommaraboina.external@infineon.com\"},{\"account\":\"infineon\\sadhana\",\"email\":\"Sadhana.external@infineon.com\"}]"
+	}
+}
+
+Result must be JSON
+{
+"result":"ok",
+"itemname":""
+}
+
+als "itemname" muss das Value in request "item.name" 

@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: goro3 API
+  version: 0.1.0
+  description: |
+    
+
+    ## Authentication
+
+    TODO: Document authentication requirements.
+
+    ## Rate Limiting
+
+    TODO: Document rate limiting if applicable.
+
+  contact:
+    name: API Team
+    email: api@example.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+  - url: https://staging.example.com
+    description: Staging environment
+
+tags:
+  - name: health
+    description: Health check endpoints
+  - name: items
+    description: Item management (example)
+
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      description: Returns 200 if the service is alive.
+      operationId: getHealth
+      tags:
+        - health
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /ready:
+    get:
+      summary: Readiness probe
+      description: Returns 200 if the service is ready to accept traffic.
+      operationId: getReady
+      tags:
+        - health
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service is not ready
+
+  /api/items:
+    get:
+      summary: List items
+      description: Returns a list of items.
+      operationId: listItems
+      tags:
+        - items
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of items to return
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+        - name: offset
+          in: query
+          description: Number of items to skip
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemList'
+
+    post:
+      summary: Create item
+      description: Creates a new item.
+      operationId: createItem
+      tags:
+        - items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateItemRequest'
+      responses:
+        '201':
+          description: Item created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          description: Invalid request
+
+  /api/items/{id}:
+    get:
+      summary: Get item
+      description: Returns a single item by ID.
+      operationId: getItem
+      tags:
+        - items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '404':
+          description: Item not found
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: healthy
+      required:
+        - status
+
+    Item:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "123"
+        name:
+          type: string
+          example: "Example Item"
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+
+    ItemList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Item'
+        total:
+          type: integer
+      required:
+        - items
+        - total
+
+    CreateItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+        - name

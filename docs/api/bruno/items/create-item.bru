@@ -1,0 +1,25 @@
+meta {
+  name: Create Item
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "New Item"
+  }
+}
+
+tests {
+  test("should create item", function() {
+    expect(res.status).to.equal(201);
+    expect(res.body).to.have.property("id");
+    expect(res.body.name).to.equal("New Item");
+  });
+}
